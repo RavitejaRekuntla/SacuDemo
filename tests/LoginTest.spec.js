@@ -77,6 +77,13 @@ test.describe.serial('Login Tests', () => {
         logger.info('Invalid Login Test completed');
     });
 
+    test('Invalid Login Test 2', async ({}) => {
+        logger.info('Starting Invalid Login Test');
+        await loginPage.login(loginTestData.Invalid_user.username, loginTestData.Invalid_user.password);
+        await expect(loginPage.loginErrorMessage).toBeVisible();
+        logger.info('Invalid Login Test completed');
+    });
+
 
 test('Valid Login Test', async ({}) => {
 
